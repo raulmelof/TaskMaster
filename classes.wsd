@@ -1,0 +1,65 @@
+@startuml classes
+
+    class Task {
+        - id : int
+        - title : String
+        - description : String
+        - priority : enum Low, Medium, High
+        - dateLimit : LocalDate
+        - completed : boolean
+        - category : String NOT NULL
+        - createdAt : LocalDateTime 
+    }
+
+    class taskController{
+        + createTask(tiltle : String, description : String, priority : enum, dateLimit : LocalDate, category : String) : Task
+        + getAllTasks() : List<Task>
+        + getTaskById(id : int) : Task
+        + getTaskByCategory(category : String) : List<Task>
+        + setTaskCompleted(id : int) : Task
+        + updateTask(id : int, title : String, description : String, priority : enum, dateLimit : LocalDate, category : String) : Task
+        + deleteTask(id : int) : void
+    }
+
+    class taskService{
+        + createTask(tiltle : String, description : String, priority : enum, dateLimit : LocalDate, category : String) : Task
+        + getAllTasks() : List<Task>
+        + getTaskById(id : int) : Task
+        + getTaskByCategory(category : String) : List<Task>
+        + setTaskCompleted(id : int) : Task
+        + updateTask(id : int, title : String, description : String, priority : enum, dateLimit : LocalDate, category : String) : Task
+        + deleteTask(id : int) : void
+    }
+
+    class taskRepository{
+        + save(task : Task) : Task
+        + findAll() : List<Task>
+        + findById(id : int) : Optional<Task>
+        + findByCategory(category : String) : List<Task>
+        + deleteById(id : int) : void
+        + update(task : Task) : Task
+    }
+
+    class taskDTO{
+        - id : int
+        - title : String
+        - description : String
+        - priority : enum Low, Medium, High
+        - dateLimit : LocalDate
+        - completed : boolean
+        - category : String NOT NULL
+        - createdAt : LocalDateTime 
+    }
+    
+    class taskMapper{
+        + toDTO(task : Task) : taskDTO
+        + fromDTO(taskDTO : taskDTO) : Task
+    }
+
+    taskController --> taskService
+    taskService --> taskMapper
+    taskMapper --> taskDTO
+    taskMapper --> taskRepository
+    taskRepository --> Task
+
+@enduml
